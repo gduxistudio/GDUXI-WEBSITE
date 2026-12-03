@@ -905,6 +905,51 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
   .hero-bg .hb,.hs-screens img,.hs-logos img,.hs-cap{transition:none!important;transform:none!important}
   .hs-pause,.hs-prog{display:none}
 }
+
+/* ===== PROTOTYPE (2026-12-03): black-and-white section rhythm =====
+   Inspired by the reference site's hard cuts between near-black and off-white sections.
+   .sec-dark re-scopes the colour tokens to a deep ink "black" (white text, gold eyebrow rules);
+   .sec-light is plain paper "white". Components follow through the tokens. */
+.sec-light{background:var(--paper)}
+.sec-dark{
+  --paper:#110E22;--surface:#1D1936;--mist:#110E22;--cream:#1A1630;--well:#15122B;--well-2:#28234A;--line:#2E2950;
+  --ink:#F4F2FB;--ink-soft:#DCD7EE;--muted:#B5AECD;--link:#C9BDF4;--pink-deep:#C9BDF4;--sk1:#221E3C;--sk2:#2F2A52;
+  --grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);
+  --shadow-soft:0 12px 32px rgba(0,0,0,.4);--shadow-lift:0 4px 12px rgba(0,0,0,.35),0 18px 44px -4px rgba(0,0,0,.5);--shadow-card:0 12px 16px rgba(0,0,0,.3);
+  background:var(--paper);color:var(--ink);color-scheme:dark;border-color:var(--line)}
+.sec-dark .eyebrow{color:var(--g-200,#FFE08F)}
+.sec-dark .eyebrow.line::before{background:var(--g-400,#FFBE2E)}
+.sec-dark .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
+.sec-dark .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
+.sec-dark .glow{opacity:.35}
+.sec-dark .blob{filter:brightness(.5) saturate(1.3)}
+.sec-dark .outline-word{-webkit-text-stroke-color:rgba(127,174,255,.4)}
+.sec-dark .outline-word .u{-webkit-text-stroke-color:rgba(180,162,240,.45)}
+.sec-dark .dots{opacity:.5}
+.sec-dark .waves{opacity:.25!important}
+.sec-dark .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23F2EFFA' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sec-dark .err{color:#FF8FA8}
+.sec-dark .field.bad input,.sec-dark .field.bad textarea{border-color:#FF6F8E}
+.sec-dark :focus-visible{outline-color:var(--p-300,#BEAEEF)}
+.sec-dark .steps .mk b{box-shadow:0 0 0 4px rgba(138,111,224,.25)}
+.sec-dark .joint .ms .im{background:var(--well-2)}
+.sec-dark .fid .sig{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
+.marquee.sec-dark{border-color:#110E22}
+.marquee.sec-dark li{color:#F4F2FB}
+.marquee.sec-dark li::after{background:var(--g-400,#FFBE2E)}
+/* section header split like the reference: eyebrow + heading on the left, intro and button on the right */
+@media (min-width:981px){
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:72px;row-gap:16px;align-items:end}
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight)>.heading{display:contents}
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight) .eyebrow{grid-column:1;grid-row:1}
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight) h2{grid-column:1;grid-row:2}
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight) .lead{grid-column:2;grid-row:2;align-self:end;margin:0}
+  :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight)>.btn{grid-column:2;grid-row:3;justify-self:start;margin-top:8px}
+}
+/* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sec-dark{--paper:#07060F;--mist:#07060F;--surface:#17142C}}
+[data-theme="dark"] .sec-dark{--paper:#07060F;--mist:#07060F;--surface:#17142C}
+[data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -1005,9 +1050,9 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
+  <div class="marquee sec-dark" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
-  <section class="section bg-mist work-first" aria-labelledby="sw-h">
+  <section class="section sec-dark work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
     <div class="wrap">
@@ -1024,7 +1069,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="section founders" aria-labelledby="fo-h">
+  <section class="section founders sec-light" aria-labelledby="fo-h">
     <div class="outline-word" aria-hidden="true">GD<span class="u">UXI</span></div>
     <div class="waves" data-wave="light" style="top:728px;height:480px;opacity:.45"></div>
     <div class="wrap">
@@ -1044,13 +1089,13 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="bg-mist" style="position:relative;padding:56px 0;overflow:hidden" aria-label="Studio in numbers">
+  <section class="sec-dark" style="position:relative;padding:64px 0;overflow:hidden" aria-label="Studio in numbers">
     <div class="dots" style="right:9px;top:120px"></div>
     <span class="spark" style="right:78px;top:40px;width:22px;height:22px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap"><ul class="stats" data-list="stats"></ul></div>
   </section>
 
-  <section class="section" aria-labelledby="sv-h">
+  <section class="section sec-light" aria-labelledby="sv-h">
     <div class="waves" data-wave="light" style="top:587px;height:480px;opacity:.6"></div>
     <span class="spark" style="right:calc(50% - 330px);top:40px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap">
@@ -1084,7 +1129,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="section bg-mist" aria-labelledby="pr-h">
+  <section class="section sec-light" aria-labelledby="pr-h">
     <div class="grid-bg" style="inset:0;opacity:.45"></div>
     <div class="waves" data-wave="light" style="top:422px;height:480px;opacity:.35"></div>
     <div class="wrap">
@@ -1119,7 +1164,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="built" id="built-together" aria-labelledby="bt-h" style="position:relative;overflow:hidden">
+  <section class="built sec-dark" id="built-together" aria-labelledby="bt-h" style="position:relative;overflow:hidden">
     <div class="waves" data-wave="light" style="top:-249px;height:480px;opacity:.28"></div>
     <div class="grid-bg" style="inset:0;opacity:.55"></div>
     <div class="wrap">
@@ -1134,7 +1179,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="more" id="more-work" aria-labelledby="mw-h">
+  <section class="more sec-light" id="more-work" aria-labelledby="mw-h">
     <div class="glow" style="left:-180px;top:500px;width:546px;height:546px"></div>
     <span class="spark" style="right:calc(50% - 600px);top:80px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap">
@@ -1167,7 +1212,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="story bg-mist" aria-labelledby="sy-h" style="position:relative;overflow:hidden">
+  <section class="story sec-dark" aria-labelledby="sy-h" style="position:relative;overflow:hidden">
     <div class="glow" style="left:60px;top:120px;width:462px;height:462px"></div>
     <div class="dots" style="right:max(var(--gut),calc(50% - 600px));top:70px"></div>
     <div class="wrap">
@@ -1182,7 +1227,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="fdetail" aria-labelledby="fd-h" style="position:relative;overflow:hidden">
+  <section class="fdetail sec-light" aria-labelledby="fd-h" style="position:relative;overflow:hidden">
     <div class="outline-word" aria-hidden="true">GD<span class="u">UXI</span></div>
     <div class="wrap">
       <div class="sec-head tight" style="margin-bottom:40px">
@@ -1195,7 +1240,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="section" aria-labelledby="vl-h" style="padding-bottom:88px">
+  <section class="section sec-dark" aria-labelledby="vl-h" style="padding-bottom:88px">
     <div class="waves" data-wave="light" style="top:347px;height:480px;opacity:.3"></div>
     <div class="pop pop-type" style="right:max(var(--gut),calc(50% - 600px));top:60px;--r:-8deg" aria-hidden="true"><b>Aa</b><small>Bricolage Grotesque</small></div>
     <span class="spark" style="right:calc(50% - 450px);top:60px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
@@ -1233,7 +1278,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     <div class="wrap"><h2 class="sr-only" id="svc-all-h">Our services</h2><div class="svc-grid" data-list="services-full"></div></div>
   </section>
 
-  <section class="bg-mist" style="position:relative;padding:88px 0;overflow:hidden" aria-labelledby="ic-h">
+  <section class="sec-dark" style="position:relative;padding:88px 0;overflow:hidden" aria-labelledby="ic-h">
     <div class="waves" data-wave="light" style="top:145px;height:480px;opacity:.4"></div>
     <span class="spark" style="right:calc(50% - 600px);top:70px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap">
@@ -1242,7 +1287,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="section" aria-labelledby="fq-h">
+  <section class="section sec-light" aria-labelledby="fq-h">
     <div class="dots" style="left:calc(50% - 600px);top:560px"></div>
     <div class="wrap faq-row">
       <div class="heading">
@@ -1253,7 +1298,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="contact-sec" id="contact" aria-labelledby="ct-h">
+  <section class="contact-sec sec-dark" id="contact" aria-labelledby="ct-h">
     <svg class="blob" style="right:-114px;bottom:-36px;width:364px;height:266px;opacity:.85" aria-hidden="true"><use href="#blob"/></svg>
     <div class="waves" data-wave="light" style="top:623px;height:480px;opacity:.5"></div>
     <div class="wrap contact-row">
