@@ -865,18 +865,8 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-bg .hb{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(10px) saturate(1.15);opacity:0;transition:opacity 1.8s ease,transform 0s 1.8s}
 .hero-bg .hb.on{opacity:1;transform:scale(1.1);transition:opacity 1.8s ease,transform 9s linear}
-/* soft shade over the pictures, white text (Prm, 2026-12-03: first a 50% black shade, then "less harsh"): pictures sit subtly under a soft charcoal shade, a little deeper behind the headline */
-.hero{background:#2B2838}
-.hero-bg .hb{filter:blur(12px) saturate(1.05)}
-.hero-bg .hb.on{opacity:.55}
-.hero-bg::after{content:"";position:absolute;inset:0;background:#1E1B2B;opacity:.45}
-.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,27,43,.5) 0%,rgba(30,27,43,.44) 45%,rgba(30,27,43,0) 72%)}
-@media (max-width:1020px){.hero-bg::before{background:rgba(30,27,43,.45)}}
-.hero-intro{--ink:#F7F5FC;--ink-soft:#F7F5FC;--muted:#E6E2F2;--link:#FFE08F;--grad-text:linear-gradient(90deg,#A8C8FF,#CDBFFF 50%,#E9B8FF);color:#F7F5FC}
-.hero-intro .hero-h,.hero-intro .lead{color:#F7F5FC;text-shadow:0 1px 10px rgba(20,18,31,.25)}
-.hero-intro .lead{color:#E6E2F2}
-.hero-intro .eyebrow{color:#FFE08F}
-.hero-intro .gtext{text-shadow:none}
+/* hero (Prm, 2026-12-03): back to the light hero; pictures change only on the right-side stage, no full-width picture behind the text */
+.hero .hero-bg{display:none}
 .hstage{position:relative;width:100%;max-width:620px;padding:0 0 46px 30px}
 .hs-win{position:relative;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-lift);overflow:hidden}
 .hs-screens{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sk1)}
@@ -952,12 +942,13 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 /* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
 [data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 
-/* Selected work (Prm, 2026-12-03): the live footer gradient at full strength, all project cards white in every theme */
-.work-first.sec-dark .proj{--surface:#FFF;--mist:var(--n-50);--well-2:#EEF2F8;--line:var(--n-200);--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--sk1:#ECE8F5;--sk2:#F7F5FC;
-  --grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#BB58FF);--shadow-card:0 12px 24px rgba(20,14,50,.25);color:var(--ink);color-scheme:light}
-html .work-first.sec-dark .proj .tag.id{background:var(--o-100);color:var(--o-700)}
-html .work-first.sec-dark .proj .tag.dg{background:var(--b-50);color:var(--b-700)}
-.work-first.sec-dark .proj :focus-visible{outline-color:var(--p-600)}
+/* Selected work (Prm, 2026-12-03, "swap the colours"): plain light section, project cards in the live footer gradient with white text */
+.work-first .proj{background:linear-gradient(150deg,var(--p-900) 10%,var(--p-800) 60%,#3F3D9E 100%);border-color:transparent;
+  --surface:rgba(255,255,255,.08);--mist:rgba(255,255,255,.06);--well-2:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--ink:#FFFFFF;--ink-soft:#EEEBFA;--muted:#DAD4F0;--link:#E3DBFF;--pink-deep:#FFE1FF;--sk1:rgba(255,255,255,.08);--sk2:rgba(255,255,255,.14);
+  --grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 14px 28px rgba(47,37,96,.28);color:var(--ink);color-scheme:dark}
+html .work-first .proj .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
+html .work-first .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
+.work-first .proj :focus-visible{outline-color:#FFE08F}
 </style>
 </head>
 <body>
@@ -1059,7 +1050,7 @@ html .work-first.sec-dark .proj .tag.dg{background:var(--b-50);color:var(--b-700
 
   <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
-  <section class="section sec-dark work-first" aria-labelledby="sw-h">
+  <section class="section sec-light work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
     <div class="wrap">
