@@ -865,13 +865,16 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-bg .hb{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(10px) saturate(1.15);opacity:0;transition:opacity 1.8s ease,transform 0s 1.8s}
 .hero-bg .hb.on{opacity:1;transform:scale(1.1);transition:opacity 1.8s ease,transform 9s linear}
-/* scrim: strongest behind the headline side so any picture keeps the text readable (Prm, 2026-12-03) */
-.hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-bg);opacity:.8}
-.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(242,241,252,.9) 0%,rgba(242,241,252,.85) 45%,rgba(242,241,252,0) 72%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-bg::after{opacity:.88}:root:not([data-theme="light"]) .hero-bg::before{background:linear-gradient(90deg,rgba(20,20,44,.9) 0%,rgba(20,20,44,.85) 45%,rgba(20,20,44,0) 72%)}}
-[data-theme="dark"] .hero-bg::after{opacity:.88}
-[data-theme="dark"] .hero-bg::before{background:linear-gradient(90deg,rgba(20,20,44,.9) 0%,rgba(20,20,44,.85) 45%,rgba(20,20,44,0) 72%)}
-@media (max-width:1020px){.hero-bg::before{display:none}html .hero-bg::after{opacity:.93!important}}
+/* black shadow over the pictures, white text (Prm, 2026-12-03): pictures keep their colours under a 50% black layer, a little deeper on the headline side */
+.hero-bg .hb{filter:blur(8px) saturate(1.2)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:#000;opacity:.5}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 72%)}
+@media (max-width:1020px){.hero-bg::before{background:rgba(0,0,0,.25)}}
+.hero{background:#14121F}
+.hero-intro{--ink:#FFFFFF;--ink-soft:#FFFFFF;--muted:#F1EEFA;--link:#FFE08F;--grad-text:linear-gradient(90deg,#9CC2FF,#C9B8FF 50%,#E6AEFF);color:#fff}
+.hero-intro .hero-h,.hero-intro .lead{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hero-intro .eyebrow{color:#FFE08F}
+.hero-intro .gtext{text-shadow:none}
 .hstage{position:relative;width:100%;max-width:620px;padding:0 0 46px 30px}
 .hs-win{position:relative;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-lift);overflow:hidden}
 .hs-screens{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sk1)}
