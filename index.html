@@ -941,6 +941,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
   :is(.sec-dark,.sec-light)>.wrap>.sec-head:not(.tight)>.btn{grid-column:2;grid-row:3;justify-self:start;margin-top:8px}
 }
 
+/* Colour balance (Prm, 2026-12-03, colour-wheel rule): 60% neutrals (white/mist sections), 30% the logo's analogous blue→violet→pink gradient (one full-bleed gradient section per page plus the CTA and footer), 10% accent: gold, the complement of the gradient's violet middle, for main buttons and eyebrow rules, and the pink end for small sparkles. */
 /* blue numbers need a lighter blue on dark backgrounds */
 .sec-dark .svc:not(.feat) .num,.sec-dark .values .n{background:none;color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .svc:not(.feat) .num,:root:not([data-theme="light"]) .values .n{background-image:linear-gradient(90deg,#7FAEFF,#BB58FF)}}
@@ -1044,7 +1045,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <div class="marquee sec-dark" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
+  <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
   <section class="section sec-dark work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
@@ -1083,7 +1084,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="sec-dark" style="position:relative;padding:64px 0;overflow:hidden" aria-label="Studio in numbers">
+  <section class="bg-mist" style="position:relative;padding:64px 0;overflow:hidden" aria-label="Studio in numbers">
     <div class="dots" style="right:9px;top:120px"></div>
     <span class="spark" style="right:78px;top:40px;width:22px;height:22px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap"><ul class="stats" data-list="stats"></ul></div>
@@ -1206,7 +1207,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="story sec-dark" aria-labelledby="sy-h" style="position:relative;overflow:hidden">
+  <section class="story sec-light" aria-labelledby="sy-h" style="position:relative;overflow:hidden">
     <div class="glow" style="left:60px;top:120px;width:462px;height:462px"></div>
     <div class="dots" style="right:max(var(--gut),calc(50% - 600px));top:70px"></div>
     <div class="wrap">
@@ -1272,7 +1273,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     <div class="wrap"><h2 class="sr-only" id="svc-all-h">Our services</h2><div class="svc-grid" data-list="services-full"></div></div>
   </section>
 
-  <section class="sec-dark" style="position:relative;padding:88px 0;overflow:hidden" aria-labelledby="ic-h">
+  <section class="bg-mist" style="position:relative;padding:88px 0;overflow:hidden" aria-labelledby="ic-h">
     <div class="waves" data-wave="light" style="top:145px;height:480px;opacity:.4"></div>
     <span class="spark" style="right:calc(50% - 600px);top:70px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap">
@@ -1292,7 +1293,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
     </div>
   </section>
 
-  <section class="contact-sec sec-dark" id="contact" aria-labelledby="ct-h">
+  <section class="contact-sec" id="contact" aria-labelledby="ct-h">
     <svg class="blob" style="right:-114px;bottom:-36px;width:364px;height:266px;opacity:.85" aria-hidden="true"><use href="#blob"/></svg>
     <div class="waves" data-wave="light" style="top:623px;height:480px;opacity:.5"></div>
     <div class="wrap contact-row">
