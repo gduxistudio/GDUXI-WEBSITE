@@ -865,8 +865,17 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-bg .hb{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(10px) saturate(1.15);opacity:0;transition:opacity 1.8s ease,transform 0s 1.8s}
 .hero-bg .hb.on{opacity:1;transform:scale(1.1);transition:opacity 1.8s ease,transform 9s linear}
-/* hero (Prm, 2026-12-03): back to the light hero; pictures change only on the right-side stage, no full-width picture behind the text */
-.hero .hero-bg{display:none}
+/* hero (Prm, 2026-12-03): background pictures back, lighter, with only a hint of black shadow; white text */
+.hero{background:#3A3646}
+.hero-bg .hb{filter:blur(8px) saturate(1.1)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:#000;opacity:.28}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.38) 45%,rgba(0,0,0,0) 70%)}
+@media (max-width:1020px){.hero-bg::before{background:rgba(0,0,0,.4)}}
+.hero-intro{--ink:#FFFFFF;--ink-soft:#FFFFFF;--muted:#F4F2FA;--link:#FFE08F;--grad-text:linear-gradient(90deg,#B9D3FF,#D8CCFF 50%,#F0C6FF);color:#fff}
+.hero-intro .hero-h,.hero-intro .lead{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+.hero-intro .lead{color:#fff}
+.hero-intro .eyebrow{color:#FFE08F}
+.hero-intro .gtext{text-shadow:none}
 .hstage{position:relative;width:100%;max-width:620px;padding:0 0 46px 30px}
 .hs-win{position:relative;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-lift);overflow:hidden}
 .hs-screens{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sk1)}
