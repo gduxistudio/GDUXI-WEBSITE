@@ -865,9 +865,13 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 .hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .hero-bg .hb{position:absolute;inset:-4%;background:center/cover no-repeat;filter:blur(10px) saturate(1.15);opacity:0;transition:opacity 1.8s ease,transform 0s 1.8s}
 .hero-bg .hb.on{opacity:1;transform:scale(1.1);transition:opacity 1.8s ease,transform 9s linear}
+/* scrim: strongest behind the headline side so any picture keeps the text readable (Prm, 2026-12-03) */
 .hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-bg);opacity:.8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-bg::after{opacity:.88}}
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(242,241,252,.9) 0%,rgba(242,241,252,.85) 45%,rgba(242,241,252,0) 72%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero-bg::after{opacity:.88}:root:not([data-theme="light"]) .hero-bg::before{background:linear-gradient(90deg,rgba(20,20,44,.9) 0%,rgba(20,20,44,.85) 45%,rgba(20,20,44,0) 72%)}}
 [data-theme="dark"] .hero-bg::after{opacity:.88}
+[data-theme="dark"] .hero-bg::before{background:linear-gradient(90deg,rgba(20,20,44,.9) 0%,rgba(20,20,44,.85) 45%,rgba(20,20,44,0) 72%)}
+@media (max-width:1020px){.hero-bg::before{display:none}html .hero-bg::after{opacity:.93!important}}
 .hstage{position:relative;width:100%;max-width:620px;padding:0 0 46px 30px}
 .hs-win{position:relative;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-lift);overflow:hidden}
 .hs-screens{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sk1)}
@@ -943,16 +947,21 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 /* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
 [data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 
-/* Selected work (Prm, 2026-12-03): the section's purple at 5% strength, cards kept as they were (solid, white text) */
-.work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.05) 10%,rgba(71,55,138,.05) 60%,rgba(63,61,158,.05) 100%),#fff}
-:root:not([data-theme="dark"]) .work-first.sec-dark{--ink:inherit;--ink-soft:inherit;--muted:#2B2546;--link:#2F2560;--pink-deep:inherit;--grad-text:inherit;--line:rgba(29,25,51,.28);color:var(--ink);color-scheme:light}
-:root:not([data-theme="dark"]) .work-first.sec-dark>.wrap>.sec-head .eyebrow{color:#2F2560}
-:root:not([data-theme="dark"]) .work-first.sec-dark>.wrap>.sec-head .eyebrow.line::before{background:#2F2560}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.05) 10%,rgba(71,55,138,.05) 60%,rgba(63,61,158,.05) 100%),#100E1E;--ink:#FFFFFF;--muted:#DAD4F0;--link:#E3DBFF;--line:rgba(255,255,255,.18);color-scheme:dark}
-  :root:not([data-theme="light"]) .work-first.sec-dark>.wrap>.sec-head .eyebrow{color:var(--g-200,#FFE08F)}
-  :root:not([data-theme="light"]) .work-first.sec-dark>.wrap>.sec-head .eyebrow.line::before{background:var(--g-400,#FFBE2E)}}
-[data-theme="dark"] .work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.05) 10%,rgba(71,55,138,.05) 60%,rgba(63,61,158,.05) 100%),#100E1E}
-.work-first.sec-dark .proj{--surface:#524490;--mist:#5B4E99;--line:rgba(255,255,255,.18);--ink:#FFFFFF;--ink-soft:#EEEBFA;--muted:#DAD4F0;--link:#E3DBFF;--pink-deep:#FFE1FF;color:var(--ink);color-scheme:dark}
+/* Selected work (Prm, 2026-12-03): the live footer purple at 75% strength with white heading text; project cards back to the live site's own cards (white in light theme, the normal dark card in dark theme) */
+.work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.75) 10%,rgba(71,55,138,.75) 60%,rgba(63,61,158,.75) 100%),#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.75) 10%,rgba(71,55,138,.75) 60%,rgba(63,61,158,.75) 100%),#100E1E}}
+[data-theme="dark"] .work-first.sec-dark{background:linear-gradient(150deg,rgba(47,37,96,.75) 10%,rgba(71,55,138,.75) 60%,rgba(63,61,158,.75) 100%),#100E1E}
+.work-first.sec-dark .proj{--surface:#FFF;--mist:var(--n-50);--well-2:#EEF2F8;--line:var(--n-200);--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--sk1:#ECE8F5;--sk2:#F7F5FC;
+  --grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#BB58FF);--shadow-card:0 12px 24px rgba(29,25,51,.18);color:var(--ink);color-scheme:light}
+.work-first.sec-dark .proj .tag.id{background:var(--o-100);color:var(--o-700)}
+.work-first.sec-dark .proj .tag.dg{background:var(--b-50);color:var(--b-700)}
+.work-first.sec-dark .proj :focus-visible{outline-color:var(--p-600)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work-first.sec-dark .proj{--surface:#1B1832;--mist:#15122A;--well-2:#262142;--line:#2F2A4C;--ink:#F2EFFA;--ink-soft:#DAD5EC;--muted:#B2ABCA;--link:#C3B5F2;--pink-deep:#C3B5F2;--sk1:#221E3C;--sk2:#2F2A52;--grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 12px 16px rgba(0,0,0,.28);color-scheme:dark}
+  :root:not([data-theme="light"]) .work-first.sec-dark .proj .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
+  :root:not([data-theme="light"]) .work-first.sec-dark .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}}
+[data-theme="dark"] .work-first.sec-dark .proj{--surface:#1B1832;--mist:#15122A;--well-2:#262142;--line:#2F2A4C;--ink:#F2EFFA;--ink-soft:#DAD5EC;--muted:#B2ABCA;--link:#C3B5F2;--pink-deep:#C3B5F2;--sk1:#221E3C;--sk2:#2F2A52;--grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 12px 16px rgba(0,0,0,.28);color-scheme:dark}
+[data-theme="dark"] .work-first.sec-dark .proj .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
+[data-theme="dark"] .work-first.sec-dark .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
 </style>
 </head>
 <body>
