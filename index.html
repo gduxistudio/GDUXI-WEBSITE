@@ -877,10 +877,19 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 .hero-intro .eyebrow{color:#FFE08F}
 .hero-intro .gtext{text-shadow:none}
 .hstage{position:relative;width:100%;max-width:620px;padding:0 0 46px 30px}
-.hs-win{position:relative;border-radius:24px;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,rgba(4,95,234,.85),rgba(133,73,255,.7) 50%,rgba(187,88,255,.85)) border-box;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 18px 44px -8px rgba(0,0,0,.35),0 0 32px -4px rgba(133,73,255,.35);overflow:hidden}
-/* hero preview accent (Prm, 2026-12-04): thin brand-gradient edge, soft white halo and gentle glow */
-.hs-win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);pointer-events:none;z-index:2}
-.hs-screens{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sk1)}
+/* hero preview as glass (Prm, 2026-12-04): a frosted frame that takes on each picture's colours.
+   .hs-glow (behind) and .hs-tint (inside the frame) hold blurred copies of the covers that crossfade with the slides. */
+.hs-glow{position:absolute;left:30px;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
+.hs-glow i,.hs-tint i{position:absolute;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
+.hs-glow i{inset:-4% -3%;filter:blur(38px) saturate(1.8);border-radius:40px}
+.hs-glow i.on{opacity:.75}
+.hs-win{position:relative;padding:10px;border-radius:26px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 50px -14px rgba(0,0,0,.45);overflow:hidden}
+.hs-tint{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.hs-tint i{inset:-30%;filter:blur(26px) saturate(1.9) brightness(1.1)}
+.hs-tint i.on{opacity:.55}
+.hs-tint::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.32),rgba(255,255,255,.04) 45%,rgba(255,255,255,.14))}
+.hs-screens{position:relative;z-index:1;aspect-ratio:16/9;overflow:hidden;border-radius:17px;background:var(--sk1);box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+@media (max-width:760px){.hs-win{padding:7px;border-radius:20px}.hs-screens{border-radius:14px}.hs-glow{left:16px}}
 .hs-screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.1s ease,transform 0s 1.1s}
 .hs-screens img.on{opacity:1;transform:none;transition:opacity 1.1s .15s ease,transform 7s cubic-bezier(.2,.6,.3,1)}
 .hs-logos{position:absolute;left:0;bottom:0;width:210px;height:100px;border-radius:18px;background:#fff;border:1px solid #E2DEEC;box-shadow:var(--shadow-lift);overflow:hidden}
@@ -906,7 +915,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
   .hs-cap .tag{display:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-bg .hb,.hs-screens img,.hs-logos img,.hs-cap{transition:none!important;transform:none!important}
+  .hero-bg .hb,.hs-screens img,.hs-logos img,.hs-cap,.hs-glow i,.hs-tint i{transition:none!important;transform:none!important}
   .hs-pause{display:none}
 }
 
@@ -953,15 +962,18 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 /* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
 [data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 
-/* Selected work background #E7D3FE (Prm, 2026-12-04), same in both themes, so the heading keeps the light-theme text colours */
-.work-first.sec-light{background:#E7D3FE;--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--line:#D3BFEF;--grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#A22BD1);color:var(--ink);color-scheme:light}
-/* Selected work (Prm, 2026-12-03, "swap the colours"): plain light section, project cards in the live footer gradient with white text */
-.work-first .proj{background:linear-gradient(150deg,var(--p-900) 10%,var(--p-800) 60%,#3F3D9E 100%);border-color:transparent;
-  --surface:rgba(255,255,255,.08);--mist:rgba(255,255,255,.06);--well-2:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--ink:#FFFFFF;--ink-soft:#EEEBFA;--muted:#DAD4F0;--link:#E3DBFF;--pink-deep:#FFE1FF;--sk1:rgba(255,255,255,.08);--sk2:rgba(255,255,255,.14);
-  --grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 14px 28px rgba(47,37,96,.28);color:var(--ink);color-scheme:dark}
-html .work-first .proj .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
-html .work-first .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
-.work-first .proj :focus-visible{outline-color:#FFE08F}
+/* Selected work (Prm, 2026-12-04): back to the live footer purple, project cards white in every theme */
+.work-first.sec-dark .proj{--surface:#FFF;--mist:var(--n-50);--well-2:#EEF2F8;--line:var(--n-200);--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--sk1:#ECE8F5;--sk2:#F7F5FC;
+  --grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#BB58FF);--shadow-card:0 12px 24px rgba(20,14,50,.25);color:var(--ink);color-scheme:light}
+html .work-first.sec-dark .proj .tag.id{background:var(--o-100);color:var(--o-700)}
+html .work-first.sec-dark .proj .tag.dg{background:var(--b-50);color:var(--b-700)}
+.work-first.sec-dark .proj :focus-visible{outline-color:var(--p-600)}
+/* subtle waves on every purple area (Prm, 2026-12-04); added by script where a purple area has none */
+.wv-add{top:auto;bottom:-40px;height:440px;opacity:.3}
+.sec-dark .wv-add{opacity:.22!important}
+.ccard{position:relative;overflow:hidden}
+:is(.ccard,.story-card)>:not(.waves):not(.blob):not(.glow){position:relative;z-index:1}
+.sec-dark>.wrap{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -1049,7 +1061,9 @@ html .work-first .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
       </div>
       <div class="hero-visual">
         <div class="hstage" id="hstage">
+          <div class="hs-glow" aria-hidden="true"></div>
           <div class="hs-win" aria-hidden="true">
+            <div class="hs-tint"></div>
             <div class="hs-screens"></div>
           </div>
           <div class="hs-logos" aria-hidden="true"></div>
@@ -1063,7 +1077,7 @@ html .work-first .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
 
   <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
-  <section class="section sec-light work-first" aria-labelledby="sw-h">
+  <section class="section sec-dark work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
     <div class="wrap">
@@ -1602,6 +1616,10 @@ function renderLists(){
   $$('a[href^="mailto:"]').forEach(function(a){if(a.id!=="failMail")a.href="mailto:"+em});
   $$("[data-email-text]").forEach(function(a){a.textContent=em});
   // waves
+  $$(".sec-dark,.story-card,.ccard").forEach(function(el){
+    var w=el.querySelector(":scope>.waves");
+    if(w)w.setAttribute("data-wave","dark");else el.insertAdjacentHTML("afterbegin",'<div class="waves wv-add" data-wave="dark"></div>');
+  });
   $$("[data-wave]").forEach(function(el){el.innerHTML=waveSVG(el.getAttribute("data-wave"),window.innerWidth<760?18:30)});
   // badges: wrap inner for rotation-safe spin already in markup
 }
@@ -2067,14 +2085,16 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp
 /* ---- slideshow ---- */
 var stage=document.getElementById("hstage"),bg=document.querySelector(".hero .hero-bg");
 if(stage&&bg){
-  var scr=stage.querySelector(".hs-screens"),lg=stage.querySelector(".hs-logos"),cp=stage.querySelector(".hs-caps"),prog=stage.querySelector(".hs-prog"),btn=stage.querySelector(".hs-pause");
+  var glw=stage.querySelector(".hs-glow"),tnt=stage.querySelector(".hs-tint"),scr=stage.querySelector(".hs-screens"),lg=stage.querySelector(".hs-logos"),cp=stage.querySelector(".hs-caps"),prog=stage.querySelector(".hs-prog"),btn=stage.querySelector(".hs-pause");
   SLIDES.forEach(function(d,i){
     bg.insertAdjacentHTML("beforeend",'<div class="hb" style="background-image:url(\''+d.c+'\')"></div>');
+    glw.insertAdjacentHTML("beforeend",'<i style="background-image:url(\''+d.c+'\')"></i>');
+    tnt.insertAdjacentHTML("beforeend",'<i style="background-image:url(\''+d.c+'\')"></i>');
     scr.insertAdjacentHTML("beforeend",'<img src="'+d.c+'" alt="" width="1124" height="633"'+(i?' loading="eager" fetchpriority="low"':' fetchpriority="high"')+(d.p?' style="object-position:'+d.p+'"':'')+'>');
     lg.insertAdjacentHTML("beforeend",'<img src="'+d.l+'" alt="" decoding="async">');
     cp.insertAdjacentHTML("beforeend",'<span class="hs-cap">'+esc(d.t)+' <span class="tag '+d.g+'">'+TAGS[d.g]+'</span></span>');
   });
-  var layers=[bg.children,scr.children,lg.children,cp.children],cur=-1,timer=null,paused=false,visible=true,started=!html.classList.contains("play-intro");
+  var layers=[bg.children,glw.children,tnt.children,scr.children,lg.children,cp.children],cur=-1,timer=null,paused=false,visible=true,started=!html.classList.contains("play-intro");
   function show(i){
     cur=(i+SLIDES.length)%SLIDES.length;
     layers.forEach(function(L){for(var k=0;k<L.length;k++)L[k].classList.toggle("on",k===cur)});
