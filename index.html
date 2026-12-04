@@ -290,7 +290,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- marquee ---------- */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);overflow:hidden;height:64px;display:flex;align-items:center}
-.marquee .track{display:flex;width:max-content;animation:marq 80s linear infinite}
+.marquee .track{display:flex;width:max-content;animation:marq 160s linear infinite}
 .marquee ul{display:flex;align-items:center;gap:28px;padding-right:28px}
 .marquee li{display:flex;align-items:center;gap:28px;font:500 20px/1 var(--f-display);letter-spacing:-.005em;color:var(--ink-soft);white-space:nowrap}
 .marquee li::after{content:"";width:18px;height:18px;background:var(--violet);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
@@ -962,8 +962,8 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 /* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
 [data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 
-/* Selected work (Prm, 2026-12-04, swapped again): white section in both themes, project cards in the live footer purple */
-.work-first.sec-light{background:#FFFFFF;--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--line:var(--n-200);--grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#A22BD1);color:var(--ink);color-scheme:light}
+/* Selected work (Prm, 2026-12-04): section follows the theme (white in light, the site dark in dark), project cards in the live footer purple */
+.work-first>.wrap{position:relative;z-index:1}
 .work-first .proj{background:linear-gradient(150deg,var(--p-900) 10%,var(--p-800) 60%,#3F3D9E 100%);border-color:transparent;
   --surface:rgba(255,255,255,.08);--mist:rgba(255,255,255,.06);--well-2:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--ink:#FFFFFF;--ink-soft:#EEEBFA;--muted:#DAD4F0;--link:#E3DBFF;--pink-deep:#FFE1FF;--sk1:rgba(255,255,255,.08);--sk2:rgba(255,255,255,.14);
   --grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 14px 28px rgba(47,37,96,.28);color:var(--ink);color-scheme:dark}
@@ -1088,6 +1088,11 @@ html .marquee li::after{background:#F0C6FF}
   <section class="section sec-light work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
+    <span class="spark" style="left:calc(50% - 150px);top:84px;width:22px;height:22px" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <span class="spark gold" style="left:max(16px,calc(50% - 672px));top:46%;width:18px;height:18px" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <span class="spark" style="right:max(16px,calc(50% - 676px));top:62%;width:24px;height:24px" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <span class="spark gold" style="right:calc(50% - 280px);bottom:52px;width:20px;height:20px" aria-hidden="true"><svg><use href="#star"/></svg></span>
+    <span class="spark" style="left:max(16px,calc(50% - 560px));bottom:60px;width:16px;height:16px" aria-hidden="true"><svg><use href="#star"/></svg></span>
     <div class="wrap">
       <div class="badge in-wrap" style="top:-104px;transform:rotate(12deg)" aria-hidden="true"><span class="ring-dot"></span><span><span class="b1">GD × UX/UI</span><span class="b2">ONE STUDIO</span></span></div>
       <div class="sec-head">
@@ -1590,7 +1595,7 @@ function renderLists(){
   var h=C.home||{},s=C.services||{},st=C.studio||{},ct=C.contact||{};
   var F=(C.founders||{}).founders||[],P=(C.projects||{}).projects||[];
   var mq="<ul>"+(h.marquee||[]).map(function(m){return"<li>"+esc(m)+"</li>"}).join("")+"</ul>";
-  var mh=mq.replace("<ul>",'<ul aria-hidden="true">');list("marquee",mq+mh+mh+mh);
+  var mh=mq.replace("<ul>",'<ul aria-hidden="true">');list("marquee",mq+mh+mh+mh+mh+mh+mh+mh);
   list("stats",(h.stats||[]).map(function(x){return"<li><b>"+esc(x.number)+"</b><span>"+esc(x.label)+"</span></li>"}).join(""));
   list("why",(h.why_points||[]).map(function(x,i){return'<li><span class="n" aria-hidden="true">'+String(i+1).padStart(2,"0")+'</span><div class="t"><h3 class="h3">'+esc(x.title)+"</h3><p>"+nl(x.body)+"</p></div></li>"}).join(""));
   list("steps",(h.steps||[]).map(function(x,i){return'<li><div class="mk"><b>'+String(i+1).padStart(2,"0")+'</b><i aria-hidden="true"></i></div><h3 class="h3">'+esc(x.title)+"</h3>"+tag(x.group)+"<p>"+nl(x.body)+"</p></li>"}).join(""));
@@ -1624,6 +1629,7 @@ function renderLists(){
   $$('a[href^="mailto:"]').forEach(function(a){if(a.id!=="failMail")a.href="mailto:"+em});
   $$("[data-email-text]").forEach(function(a){a.textContent=em});
   // waves
+  $$(".work-first").forEach(function(el){if(!el.querySelector(":scope>.waves"))el.insertAdjacentHTML("afterbegin",'<div class="waves wv-add" data-wave="light"></div>')});
   $$(".sec-dark,.story-card,.ccard").forEach(function(el){
     var w=el.querySelector(":scope>.waves");
     if(w)w.setAttribute("data-wave","dark");else el.insertAdjacentHTML("afterbegin",'<div class="waves wv-add" data-wave="dark"></div>');
