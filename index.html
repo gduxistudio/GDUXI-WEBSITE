@@ -218,6 +218,8 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- decorations ---------- */
 .waves{position:absolute;left:0;width:100%;pointer-events:none;z-index:0}
 .waves svg{width:100%;height:100%;display:block}
+/* every wave bundle sits across the vertical middle of its section or card (Prm, 2026-12-04) */
+.waves{top:50%!important;bottom:auto!important;transform:translateY(-50%)}
 .blob{position:absolute;pointer-events:none;z-index:0}
 .glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(168,147,234,.30) 0%,rgba(138,210,253,.22) 40%,rgba(255,255,255,0) 70%);filter:blur(10px)}
 .grid-bg{position:absolute;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(4,95,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(4,95,234,.07) 1px,transparent 1px);background-size:32px 32px}
@@ -1022,6 +1024,7 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
   <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
   <section class="section bg-mist work-first" aria-labelledby="sw-h">
+    <div class="waves" data-wave="light" style="height:480px;opacity:.45"></div>
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
     <div class="wrap">
@@ -1822,7 +1825,7 @@ $("#totop").addEventListener("click",function(){window.scrollTo({top:0,behavior:
   if(v2){if(!gl.getExtension("EXT_color_buffer_float")&&!gl.getExtension("EXT_color_buffer_half_float"))return;hf=gl.HALF_FLOAT;lin=true}
   else{var ext=gl.getExtension("OES_texture_half_float");if(!ext)return;hf=ext.HALF_FLOAT_OES;lin=!!gl.getExtension("OES_texture_half_float_linear")}
   var phone=Math.min(innerWidth,innerHeight)<760;
-  var CFG={sim:phone?96:128,dye:phone?384:512,iter:phone?12:20,velDis:2,dyeDis:2.8,pressure:.8,curl:14,radius:phone?.16:.09,force:3600,amount:.13};
+  var CFG={sim:phone?96:128,dye:phone?384:512,iter:phone?12:20,velDis:2,dyeDis:4,pressure:.8,curl:14,radius:phone?.08:.045,force:3600,amount:.1}; /* smaller and shorter-lived (Prm, 2026-12-04): was radius .16/.09, dyeDis 2.8, amount .13 */
   var VS="precision highp float;attribute vec2 aP;varying vec2 vUv,vL,vR,vT,vB;uniform vec2 tx;void main(){vUv=aP*.5+.5;vL=vUv-vec2(tx.x,0.);vR=vUv+vec2(tx.x,0.);vT=vUv+vec2(0.,tx.y);vB=vUv-vec2(0.,tx.y);gl_Position=vec4(aP,0.,1.);}";
   var H="precision highp float;precision highp sampler2D;varying vec2 vUv,vL,vR,vT,vB;";
   var FS={
@@ -1880,7 +1883,7 @@ $("#totop").addEventListener("click",function(){window.scrollTo({top:0,behavior:
   function colour(m){var t=.5-.5*Math.cos(ph),s=t*2,i=s<1?0:1,f=s-i,a=STOPS[i],b=STOPS[i+1];return[(a[0]+(b[0]-a[0])*f)*m,(a[1]+(b[1]-a[1])*f)*m,(a[2]+(b[2]-a[2])*f)*m]}
   /* constant smoke: movement is queued, and each frame lays evenly spaced puffs from the last point to the pointer,
      each with the same amount of colour and the same push, so slow and fast strokes look alike */
-  var raf=0,last=0,lastIn=0,px=null,py=null,tx=null,ty=null,GAP=.006,PUSH=phone?30:26;
+  var raf=0,last=0,lastIn=0,px=null,py=null,tx=null,ty=null,GAP=.006,PUSH=phone?20:18;
   function emit(){if(tx===null||px===null)return;var a=W/Hh,dx=tx-px,dy=ty-py,ax=dx*(a>1?a:1),ay=dy/(a>1?1:a),d=Math.sqrt(ax*ax+ay*ay);
     if(d<GAP*.5)return;var n=Math.min(30,Math.ceil(d/GAP)),k=Math.min(1.5,(d/n)/GAP),ux=ax/d,uy=ay/d;
     for(var i=1;i<=n;i++){var f=i/n;ph+=d/n*2.4;splat(px+dx*f,py+dy*f,ux*PUSH,uy*PUSH,colour(CFG.amount*.42*k))}px=tx;py=ty}
