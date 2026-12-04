@@ -962,20 +962,22 @@ html.intro-out .hero-visual{animation:stage-in 1.2s .55s cubic-bezier(.2,.8,.2,1
 /* dark site theme: the "black" sections go a step deeper so the rhythm still shows */
 [data-theme="dark"] .marquee.sec-dark,:root:not([data-theme="light"]) .marquee.sec-dark{border-color:var(--line)}
 
-/* Selected work (Prm, 2026-12-04): back to the live footer purple, project cards white in every theme */
-.work-first.sec-dark .proj{--surface:#FFF;--mist:var(--n-50);--well-2:#EEF2F8;--line:var(--n-200);--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--sk1:#ECE8F5;--sk2:#F7F5FC;
-  --grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#BB58FF);--shadow-card:0 12px 24px rgba(20,14,50,.25);color:var(--ink);color-scheme:light}
-html .work-first.sec-dark .proj .tag.id{background:var(--o-100);color:var(--o-700)}
-html .work-first.sec-dark .proj .tag.dg{background:var(--b-50);color:var(--b-700)}
-.work-first.sec-dark .proj :focus-visible{outline-color:var(--p-600)}
+/* Selected work (Prm, 2026-12-04, swapped again): white section in both themes, project cards in the live footer purple */
+.work-first.sec-light{background:#FFFFFF;--ink:var(--n-900);--ink-soft:var(--n-800);--muted:var(--n-600);--link:var(--p-700);--pink-deep:var(--p-600);--line:var(--n-200);--grad-text:linear-gradient(90deg,#045FEA,#6F55C9 50%,#A22BD1);color:var(--ink);color-scheme:light}
+.work-first .proj{background:linear-gradient(150deg,var(--p-900) 10%,var(--p-800) 60%,#3F3D9E 100%);border-color:transparent;
+  --surface:rgba(255,255,255,.08);--mist:rgba(255,255,255,.06);--well-2:rgba(255,255,255,.1);--line:rgba(255,255,255,.22);--ink:#FFFFFF;--ink-soft:#EEEBFA;--muted:#DAD4F0;--link:#E3DBFF;--pink-deep:#FFE1FF;--sk1:rgba(255,255,255,.08);--sk2:rgba(255,255,255,.14);
+  --grad-text:linear-gradient(90deg,#7FAEFF,#B4A2F0 50%,#BB58FF);--shadow-card:0 14px 28px rgba(47,37,96,.28);color:var(--ink);color-scheme:dark}
+html .work-first .proj .tag.dg{background:rgba(63,126,252,.2);color:#C9DCFF}
+html .work-first .proj .tag.id{background:rgba(215,95,255,.18);color:#F3CCFF}
+.work-first .proj :focus-visible{outline-color:#FFE08F}
+/* ticker strip in the live footer purple, same in light and dark theme (Prm, 2026-12-04) */
+html .marquee{background:linear-gradient(150deg,var(--p-900) 10%,var(--p-800) 60%,#3F3D9E 100%);border-color:transparent;color-scheme:dark}
+html .marquee li{color:#F4F2FB}
+html .marquee li::after{background:#F0C6FF}
 /* subtle waves on every purple area (Prm, 2026-12-04); added by script where a purple area has none */
 .wv-add{opacity:.3}
 /* waves sit across the vertical middle of each purple area (Prm, 2026-12-04) */
 .wv-add,.sec-dark>.waves{top:calc(50% - 220px)!important;bottom:auto;height:440px!important}
-/* large hollow GDUXI wordmark behind each purple section so it doesn't feel empty (Prm, 2026-12-04) */
-.ow-add{top:28px;right:max(var(--gut),calc(50% - 620px));font-size:clamp(84px,18vw,260px);letter-spacing:.02em}
-html .sec-dark .ow-add{-webkit-text-stroke:1.5px rgba(255,255,255,.16)}
-html .sec-dark .ow-add .u{-webkit-text-stroke-color:rgba(240,198,255,.22)}
 .sec-dark .wv-add{opacity:.22!important}
 .ccard{position:relative;overflow:hidden}
 :is(.ccard,.story-card)>:not(.waves):not(.blob):not(.glow){position:relative;z-index:1}
@@ -1083,7 +1085,7 @@ html .sec-dark .ow-add .u{-webkit-text-stroke-color:rgba(240,198,255,.22)}
 
   <div class="marquee" role="group" aria-label="What we design"><div class="track" data-list="marquee"></div></div>
 
-  <section class="section sec-dark work-first" aria-labelledby="sw-h">
+  <section class="section sec-light work-first" aria-labelledby="sw-h">
     <div class="glow" style="left:-160px;top:-120px;width:588px;height:588px"></div>
     <div class="dots" style="left:40px;top:60px"></div>
     <div class="wrap">
@@ -1625,7 +1627,6 @@ function renderLists(){
   $$(".sec-dark,.story-card,.ccard").forEach(function(el){
     var w=el.querySelector(":scope>.waves");
     if(w)w.setAttribute("data-wave","dark");else el.insertAdjacentHTML("afterbegin",'<div class="waves wv-add" data-wave="dark"></div>');
-    if(el.classList.contains("sec-dark")&&!el.querySelector(":scope>.outline-word"))el.insertAdjacentHTML("afterbegin",'<div class="outline-word ow-add" aria-hidden="true">GD<span class="u">UXI</span></div>');
   });
   $$("[data-wave]").forEach(function(el){el.innerHTML=waveSVG(el.getAttribute("data-wave"),window.innerWidth<760?18:30)});
   // badges: wrap inner for rotation-safe spin already in markup
