@@ -283,7 +283,7 @@ collections:
         label: Contact & footer
         file: content/contact.json
         fields:
-          - { label: Studio email (form sends here), name: email, widget: string }
+          - { label: Studio email (shown on the site), name: email, widget: string }
           - { label: Contact card heading, name: card_title, widget: string }
           - { label: Contact card intro, name: card_intro, widget: text }
           - { label: Location line, name: location, widget: string }

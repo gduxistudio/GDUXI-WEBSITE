@@ -33,7 +33,7 @@ To try the dashboard on your own computer without logging in: run `npx decap-ser
 
 ## Turn on the contact form
 
-The form sends through [FormSubmit](https://formsubmit.co) to the email in **Contact & footer** (currently gduxistudio@gmail.com).
+The form sends through [FormSubmit](https://formsubmit.co) to gduxistudio@gmail.com (`FORM_INBOX` in `index.html`, where FormSubmit is activated). The address shown on the site comes from **Contact & footer** (currently info@gduxi.studio, which forwards to the same Gmail).
 
 1. Open the live site and send one test message from the form.
 2. FormSubmit emails gduxistudio@gmail.com an **Activate form** link. Click it.

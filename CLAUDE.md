@@ -10,7 +10,7 @@ Read this whole file before changing anything. The **Rules** section lists thing
 
 | | |
 |---|---|
-| Studio email | gduxistudio@gmail.com |
+| Studio email | info@gduxi.studio (shown on the site; forwards to gduxistudio@gmail.com via ImprovMX) |
 | Navita LinkedIn | https://www.linkedin.com/in/navrgduxi/ |
 | Paramdeep LinkedIn | https://www.linkedin.com/in/prmsgduxi/ |
 | Location line | Greater Toronto Area · remote worldwide |
@@ -104,7 +104,7 @@ Fields: `title`, `figma`, `group` (bd/dg/id), `label` (year or type), `cover`, `
   - name is required
   - email must match an email pattern
   - message must be at least 10 characters
-- On submit, the script sends a POST with a JSON body to `https://formsubmit.co/ajax/` + `contact.email`. It sends `_subject` "New project enquiry from the GDUXI website" and `_template` "table", with a 12 s timeout.
+- On submit, the script sends a POST with a JSON body to `https://formsubmit.co/ajax/` + `FORM_INBOX` (gduxistudio@gmail.com, the activated inbox; not `contact.email`). It sends `_subject` "New project enquiry from the GDUXI website" and `_template` "table", with a 12 s timeout.
 - Success means `r.ok` **and** `json.success !== "false"`. Before activation, FormSubmit returns `success:"false"`, which counts as a failure.
 - **On success**, `<dialog id="sentDlg">` shows `#sentOk`: "Thanks, {first name}", with "Back to home" and "See our work" buttons.
 - **On failure**, it shows `#sentFail`:
@@ -566,3 +566,7 @@ Prm asked for an opening animation and a subtle layered hero image transition, i
 - **Theme-following Selected work, longer ticker, waves and stars (Prm, 2026-12-04):** Selected work's background follows the theme again (white in light, the site's dark in dark); the purple cards stay. The ticker now renders 8 copies of the word list (160 s loop, same speed) so it never runs out, even on very wide screens. Selected work has centred wave lines again (light kind, `.wv-add`, so they show on white and dark) and five of the site's star sparkles (`.spark`, two gold) in the gaps around the cards; they hide on phones like the other sparkles.
 - **Everything but the hero back to live (Prm, 2026-12-04, "keep the hero page just the way it is, rest bring it back to original"):** `index.html` was rebuilt from main with only the hero carried over: the intro trigger in the head, the hero preload, the intro and hero CSS block, the intro markup, the hero background layer and project stage, and the slideshow/intro script. Everything else (section colours, the black/white split and split headers, ticker, Selected work, added waves and stars, footer, bands) is exactly main again; `git diff origin/main -- index.html` shows only those additions plus the removed `hero-studio.svg` image and preload. The bullets above this one describe rounds that are now undone outside the hero.
 - **Centred waves and a smaller cursor trail (Prm, 2026-12-04):** every wave bundle (`.waves`, sections, CTA, featured service card, footer) now sits across the vertical middle of its section or card (`top:50%` + `translateY(-50%)`, overriding the old inline tops), and Home "Selected work" has its own wave bundle. The smoky cursor trail is smaller and fades sooner: `radius` .045 desktop / .08 phone (was .09/.16), `dyeDis` 4 (was 2.8), `amount` .1 (was .13), `PUSH` 18/20 (was 26/30). Still smoke, not a line.
+
+## 35. Public email info@gduxi.studio (2026-12-11)
+
+Prm asked to show info@gduxi.studio instead of gduxistudio@gmail.com. `content/contact.json` `email`, the static fallbacks in `index.html`, JSON-LD, /privacy/ and /copyright/ now use it; the failure dialog's mailto and Gmail links go to it too. The contact form still posts to FormSubmit at gduxistudio@gmail.com (`FORM_INBOX` in the form script), because FormSubmit activation is per address; info@ forwards to that Gmail through ImprovMX. Switching the form to info@ would need a new FormSubmit activation. The apps don't hard-code the address.
