@@ -138,6 +138,7 @@ def run(p):
 
         def ok(route):
             sent["body"] = json.loads(route.request.post_data)
+            sent["url"] = route.request.url
             route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
 
         page.route("https://formsubmit.co/**", ok)
@@ -146,6 +147,7 @@ def run(p):
         page.wait_for_selector("#sentDlg[open]")
         check(page.is_visible("#sentOk") and "jane" in page.inner_text("#sentOk").lower(), "success dialog thanks the sender")
         check(sent.get("body", {}).get("_subject") == "New project enquiry from the GDUXI website", "form sends the subject")
+        check(sent.get("url", "").endswith("/ajax/gduxistudio%40gmail.com"), "form posts to the activated FormSubmit inbox")
         page.click("#sentOk [data-route='home']")
         page.wait_for_timeout(200)
         check(visible_page(page) == "home" and not page.evaluate("document.querySelector('#sentDlg').open"), "Back to home works")
@@ -159,7 +161,7 @@ def run(p):
         page.click("#send")
         page.wait_for_selector("#sentDlg[open]")
         check(page.is_visible("#sentFail"), "unactivated FormSubmit shows the fallback")
-        check(page.get_attribute("#failMail", "href").startswith("mailto:gduxistudio@gmail.com?subject="), "fallback has a pre-filled mailto")
+        check(page.get_attribute("#failMail", "href").startswith("mailto:info@gduxi.studio?subject="), "fallback has a pre-filled mailto")
         check("mail.google.com" in page.get_attribute("#failGmail", "href"), "fallback has a Gmail link")
         page.click("#sentDlg .dx")
         page.unroute("https://formsubmit.co/**")
